@@ -12,7 +12,7 @@
 --	Make sure they are installed, else Mason will throw an error.
 
 return {
-	vim.lsp.config('clangd', {
+	clangd = {
 		filetypes = {
 			'c', 'h', 'm',
 			'mm', 'cc',
@@ -24,8 +24,9 @@ return {
 			'-j=4',
 			'--background-index',
 			'--background-index-priority=low'
-		}
-	}),
+		},
+		install = false,
+	},
 	lua_ls = {
 		settings = {
 			Lua = {
@@ -56,7 +57,7 @@ return {
 
 	--	-- WARN: rust-analyzer will *only* work in a directory created by 'cargo init'.
 	--	--
-	vim.lsp.config('rust_analyzer', {
+	rust_analyzer = {
 		settings = {
 			cargo = {
 				allFeatures = true,
@@ -71,8 +72,9 @@ return {
 					command = "clippy"
 				}
 			}
-		}
-	}),
+		},
+		install = false,
+	},
 	-- codelldb = {},
 	-- html = { filetypes = { 'html', 'twig', 'hbs' } },
 	-- ts_ls = {},

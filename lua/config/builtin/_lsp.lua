@@ -78,10 +78,7 @@ local capabilities = require('cmp_nvim_lsp').default_capabilities(vim.lsp.protoc
 
 local mason_lspconfig = require 'mason-lspconfig'
 
--- Shut up we are loading the servers. Dont worry.
-mason_lspconfig.setup {
-	ensure_installed = vim.tbl_keys(servers)
-}
+local to_install = {}
 
 for server_name, server in pairs(servers) do
 	vim.lsp.config(server_name, {
@@ -91,7 +88,17 @@ for server_name, server in pairs(servers) do
 		filetypes = (server or {}).filetypes,
 		cmd = (server or {}).cmd
 	})
+	if server.install ~= false then
+		table.insert(to_install, server_name)
+	else
+		vim.lsp.enable(server_name)
+	end
 end
+
+-- Shut up we are loading the servers. Dont worry.
+mason_lspconfig.setup {
+	ensure_installed = to_install
+}
 
 -- Turn on diagnostic highlighting.
 vim.diagnostic.config {
